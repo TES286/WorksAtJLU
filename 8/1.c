@@ -1,0 +1,55 @@
+/*
+1. (程序题, 40score)
+题目编号：Exp08-Basic01，GJBook3-12-05
+
+题目名称：正整数分解
+
+题目描述：正整数n，按第一项递减的顺序依次输出其和等于n的所有不增的正整数和式。
+
+
+输入：一个正整数n（1<n≤15）。
+
+输出：每行输出如样例所示，和等于n的不增正整数和式，数字和运算符间无符号，最后一行结尾有一个回车换行符。
+
+
+样例：
+
+输入：
+4
+输出：
+4=3+1
+4=2+2
+4=2+1+1
+4=1+1+1+1
+*/
+
+#include <stdio.h>
+
+int n;
+int path[20];
+
+void dfs(int pos, int remain, int maxPart) {
+  if (remain == 0) {
+    if (pos >= 2) {
+      printf("%d=", n);
+      for (int i = 0; i < pos; i++) {
+        if (i > 0) printf("+");
+        printf("%d", path[i]);
+      }
+      printf("\n");
+    }
+    return;
+  }
+
+  int upper = remain < maxPart ? remain : maxPart;
+  for (int x = upper; x >= 1; x--) {
+    path[pos] = x;
+    dfs(pos + 1, remain - x, x);
+  }
+}
+
+int main() {
+  scanf("%d", &n);
+  dfs(0, n, n - 1);
+  return 0;
+}
